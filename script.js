@@ -14,6 +14,7 @@ function setupNav() {
   function setOpen(open) {
     btn.setAttribute("aria-expanded", String(open));
     menu.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
   }
 
   btn.addEventListener("click", () => {
