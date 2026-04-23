@@ -1,17 +1,21 @@
 :root{
-  --bg:#0b1020;
-  --surface:#101a33;
-  --surface-2:#0e1630;
+  --bg:#0a1020;
+  --surface:#0f1934;
+  --surface-2:#0b142d;
   --text:#eaf0ff;
-  --muted:#b9c6e8;
-  --muted-2:#93a3cc;
-  --border:rgba(255,255,255,.10);
+  --muted:#c1cdeb;
+  --muted-2:#9fb0da;
+  --border:rgba(255,255,255,.11);
   --shadow: 0 18px 45px rgba(0,0,0,.35);
 
-  --gold:#f7d37b;
-  --gold-2:#ffd48a;
-  --blue:#8bb2ff;
+  /* Warmer, less "template" accents */
+  --gold:#f2cc76;
+  --gold-2:#ffd79b;
+  --blue:#8fb4ff;
+  --rose:#ff7b9a;
+  --mint:#6ee7c8;
   --danger:#ff6b7a;
+  --focus: rgba(255, 215, 155, .55);
 
   --radius:18px;
   --radius-sm:12px;
@@ -39,9 +43,11 @@ body{
   font-family:"Prompt", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color:var(--text);
   background:
-    radial-gradient(1200px 800px at 20% -10%, rgba(139,178,255,.16), transparent 55%),
-    radial-gradient(900px 600px at 100% 10%, rgba(247,211,123,.18), transparent 55%),
-    radial-gradient(1000px 800px at 40% 120%, rgba(139,178,255,.10), transparent 60%),
+    radial-gradient(1100px 720px at 18% -12%, rgba(143,180,255,.14), transparent 58%),
+    radial-gradient(900px 640px at 100% 6%, rgba(242,204,118,.16), transparent 56%),
+    radial-gradient(900px 700px at 38% 118%, rgba(110,231,200,.07), transparent 60%),
+    /* subtle grain-ish texture (no images) */
+    repeating-radial-gradient(circle at 20% 10%, rgba(255,255,255,.018) 0 1px, transparent 1px 6px),
     var(--bg);
   line-height:1.65;
 }
@@ -58,6 +64,11 @@ body.nav-open::before{
 
 a{color:inherit}
 img{max-width:100%; display:block}
+
+*:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
 
 .container{
   width: min(100%, calc(var(--container) + 48px));
@@ -85,7 +96,7 @@ img{max-width:100%; display:block}
   top:0;
   z-index:50;
   backdrop-filter: blur(10px);
-  background: rgba(11,16,32,.68);
+  background: rgba(10, 16, 32, .74);
   border-bottom:1px solid var(--border);
 }
 .header-inner{
@@ -174,24 +185,25 @@ img{max-width:100%; display:block}
   padding:10px 14px;
   border-radius:14px;
   border:1px solid var(--border);
-  background:rgba(255,255,255,.06);
+  background:rgba(255,255,255,.055);
   color:var(--text);
   text-decoration:none;
   font-weight:650;
   font-size:14px;
   cursor:pointer;
-  transition: transform .08s ease, background .12s ease, border-color .12s ease;
+  transition: transform .08s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
 }
 .btn:hover{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18)}
 .btn:active{transform: translateY(1px)}
 .btn-primary{
-  background: linear-gradient(180deg, rgba(247,211,123,.92), rgba(255,212,138,.75));
+  background: linear-gradient(180deg, rgba(242,204,118,.92), rgba(255,215,155,.78));
   color:#1c1405;
-  border-color: rgba(255,212,138,.55);
-  box-shadow: 0 14px 30px rgba(247,211,123,.15);
+  border-color: rgba(255,215,155,.55);
+  box-shadow: 0 14px 30px rgba(242,204,118,.14);
 }
 .btn-primary:hover{
-  background: linear-gradient(180deg, rgba(255,222,160,.92), rgba(255,212,138,.76));
+  background: linear-gradient(180deg, rgba(255,230,176,.92), rgba(255,215,155,.80));
+  box-shadow: 0 16px 34px rgba(242,204,118,.17);
 }
 .btn-ghost{
   background: rgba(255,255,255,.04);
@@ -227,7 +239,7 @@ h1{
 .lead{
   margin:0;
   color:var(--muted);
-  font-size: 16px;
+  font-size: 16.25px;
   max-width: 62ch;
 }
 .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0}
@@ -239,7 +251,7 @@ h1{
 }
 .badge{
   border:1px solid var(--border);
-  background: rgba(255,255,255,.04);
+  background: rgba(255,255,255,.038);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
 }
@@ -250,9 +262,9 @@ h1{
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background:
-    radial-gradient(900px 500px at 20% 0%, rgba(139,178,255,.14), transparent 60%),
-    radial-gradient(700px 400px at 100% 30%, rgba(247,211,123,.16), transparent 60%),
-    rgba(255,255,255,.04);
+    radial-gradient(860px 520px at 18% 0%, rgba(143,180,255,.12), transparent 60%),
+    radial-gradient(760px 420px at 100% 28%, rgba(242,204,118,.14), transparent 60%),
+    rgba(255,255,255,.035);
   box-shadow: var(--shadow);
   overflow:hidden;
 }
@@ -276,8 +288,8 @@ h1{
 .pill:hover{color:var(--text); background:rgba(255,255,255,.07)}
 .pill.is-active{
   color:#1c1405;
-  background: linear-gradient(180deg, rgba(247,211,123,.92), rgba(255,212,138,.74));
-  border-color: rgba(255,212,138,.55);
+  background: linear-gradient(180deg, rgba(242,204,118,.92), rgba(255,215,155,.78));
+  border-color: rgba(255,215,155,.55);
 }
 .mini-steps{margin:14px 0 0; padding-left: 18px; color:var(--muted)}
 .mini-steps strong{color:var(--text)}
@@ -292,7 +304,7 @@ h1{
 /* Sections */
 .section{padding: 54px 0}
 .section.muted{
-  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+  background: linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.013));
   border-top:1px solid rgba(255,255,255,.05);
   border-bottom:1px solid rgba(255,255,255,.05);
 }
@@ -319,7 +331,7 @@ h2{
 .audience-card{
   border:1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(255,255,255,.04);
+  background: rgba(255,255,255,.036);
   padding: 16px;
 }
 .feature h3, .audience-card h3{margin:0 0 6px}
@@ -333,7 +345,7 @@ h2{
   display:flex;
   gap:14px;
   border:1px solid var(--border);
-  background: rgba(255,255,255,.04);
+  background: rgba(255,255,255,.036);
   border-radius: var(--radius);
   padding: 16px;
 }
@@ -344,8 +356,8 @@ h2{
   border-radius: 14px;
   display:grid;
   place-items:center;
-  background: rgba(139,178,255,.10);
-  border:1px solid rgba(139,178,255,.18);
+  background: rgba(143,180,255,.10);
+  border:1px solid rgba(143,180,255,.18);
   color: var(--blue);
   font-weight:800;
 }
@@ -366,9 +378,9 @@ h2{
 
 .cta-band{
   margin-top:18px;
-  border:1px solid rgba(255,212,138,.22);
-  background: radial-gradient(900px 400px at 0% 0%, rgba(255,212,138,.18), transparent 60%),
-              rgba(255,255,255,.03);
+  border:1px solid rgba(255,215,155,.22);
+  background: radial-gradient(900px 420px at 0% 0%, rgba(255,215,155,.16), transparent 60%),
+              rgba(255,255,255,.028);
   border-radius: var(--radius);
   padding: 16px;
   display:flex;
@@ -387,13 +399,13 @@ h2{
   text-decoration:none;
   border:1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(255,255,255,.04);
+  background: rgba(255,255,255,.036);
   padding: 16px;
   transition: transform .08s ease, background .12s ease, border-color .12s ease;
 }
 .topic:hover{
   transform: translateY(-1px);
-  background: rgba(255,255,255,.06);
+  background: rgba(255,255,255,.055);
   border-color: rgba(255,255,255,.16);
 }
 .topic h3{margin:0 0 6px}
@@ -408,7 +420,7 @@ h2{
 .video-card{
   border:1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(255,255,255,.04);
+  background: rgba(255,255,255,.036);
   overflow:hidden;
   padding: 0;
 }
@@ -454,7 +466,7 @@ h2{
 .about-card, .about-meta{
   border:1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(255,255,255,.04);
+  background: rgba(255,255,255,.036);
   padding: 16px;
 }
 .about-card h3{margin:0 0 8px}
@@ -481,7 +493,7 @@ h2{
 .faq-item{
   border:1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(255,255,255,.04);
+  background: rgba(255,255,255,.036);
   padding: 12px 14px;
 }
 .faq-item summary{
@@ -503,9 +515,9 @@ h2{
 .final-cta{
   margin-top: 18px;
   border-radius: var(--radius);
-  border:1px solid rgba(139,178,255,.18);
-  background: radial-gradient(900px 420px at 100% 0%, rgba(139,178,255,.16), transparent 60%),
-              rgba(255,255,255,.03);
+  border:1px solid rgba(143,180,255,.18);
+  background: radial-gradient(900px 440px at 100% 0%, rgba(143,180,255,.14), transparent 60%),
+              rgba(255,255,255,.028);
   padding: 18px;
   display:flex;
   justify-content:space-between;
@@ -520,7 +532,7 @@ h2{
 .site-footer{
   border-top:1px solid var(--border);
   padding: 22px 0;
-  background: rgba(0,0,0,.18);
+  background: rgba(0,0,0,.16);
 }
 .footer-inner{
   display:flex;
